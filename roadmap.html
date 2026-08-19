@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delivery Timeline · Aug–Sep 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,650&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c1917;
+      --ink-soft: #44403c;
+      --muted: #78716c;
+      --line: #e7e0d6;
+      --paper: #f4eee6;
+      --sheet: #fffcf7;
+      --navy: #16324f;
+      --navy-2: #1f4668;
+      --gold: #c4a574;
+      --tbd: #d9d1c6;
+      --tbd-ink: #8a8176;
+      --shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 18px 40px rgba(28, 25, 23, 0.08);
+      --day-px: 11px;
+      --label-w: 280px;
+      --row-h: 46px;
+      --group-h: 34px;
+      --head-h: 72px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 8% -10%, #f3d7c4 0%, transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, #cde4dd 0%, transparent 50%),
+        var(--paper);
+      letter-spacing: -0.01em;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    .app {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    header.hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9a6b3f;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.05;
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 640px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 118px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat b {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 22px;
+      color: var(--navy);
+    }
+
+    .stat span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .toolbar .spacer { flex: 1; }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn.primary {
+      background: linear-gradient(180deg, #234b6e, var(--navy));
+      color: #f8f4ee;
+      border-color: transparent;
+    }
+    .btn.ghost { background: transparent; }
+    .btn.danger { color: #9f1239; border-color: #f4c6d1; background: #fff5f7; }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .board {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .gantt-scroll {
+      overflow: auto;
+      max-height: calc(100vh - 220px);
+    }
+
+    .gantt {
+      min-width: calc(var(--label-w) + 153 * var(--day-px));
+      position: relative;
+    }
+
+    .head {
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--line);
+      height: var(--head-h);
+    }
+
+    .corner {
+      width: var(--label-w);
+      min-width: var(--label-w);
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      background: linear-gradient(180deg, #1a3654, #16324f);
+      color: #f6efe6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 18px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .corner small {
+      display: block;
+      margin-top: 4px;
+      opacity: 0.65;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .months, .weeks { display: flex; }
+    .timeline-head { flex: 1; display: flex; flex-direction: column; }
+
+    .month {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-left: 1px solid rgba(28, 25, 23, 0.08);
+      position: relative;
+    }
+
+    .month.planned { background: #eef5f2; color: #1f4d45; }
+    .month.tbd {
+      background: repeating-linear-gradient(135deg, #efe8de, #efe8de 8px, #e7ddd2 8px, #e7ddd2 16px);
+      color: var(--tbd-ink);
+    }
+
+    .month .tbd-pill {
+      margin-left: 8px;
+      font-size: 9px;
+      background: #fff;
+      border: 1px solid #d7cdc2;
+      border-radius: 999px;
+      padding: 2px 7px;
+      letter-spacing: 0.12em;
+    }
+
+    .week {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      border-left: 1px solid rgba(28, 25, 23, 0.06);
+      background: #faf7f2;
+    }
+
+    .week.tbd { background: #f3ece3; color: #b0a69b; }
+
+    .group-row, .task-row {
+      display: flex;
+      min-height: var(--row-h);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .group-row {
+      min-height: var(--group-h);
+      background: #f7f1ea;
+    }
+
+    .label {
+      width: var(--label-w);
+      min-width: var(--label-w);
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px 0 16px;
+      background: var(--sheet);
+      border-right: 1px solid var(--line);
+    }
+
+    .group-row .label {
+      background: #f7f1ea;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8a5a32;
+    }
+
+    .group-row .track {
+      background: #f7f1ea;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    }
+
+    .task-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .task-meta {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .track {
+      position: relative;
+      flex: 1;
+      background-image:
+        linear-gradient(to right, rgba(28,25,23,0.045) 1px, transparent 1px);
+      background-size: calc(7 * var(--day-px)) 100%;
+    }
+
+    .track::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: calc(61 * var(--day-px));
+      background:
+        repeating-linear-gradient(135deg, rgba(201, 188, 172, 0.2), rgba(201, 188, 172, 0.2) 8px, rgba(201, 188, 172, 0.05) 8px, rgba(201, 188, 172, 0.05) 16px);
+      border-left: 1px dashed #c4b8a8;
+      pointer-events: none;
+    }
+
+    .bar {
+      position: absolute;
+      top: 9px;
+      height: 28px;
+      border-radius: 9px;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 8px 16px rgba(28, 25, 23, 0.12), inset 0 1px 0 rgba(255,255,255,0.28);
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .bar:active { cursor: grabbing; }
+    .bar.selected { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .bar .handle {
+      position: absolute;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      cursor: ew-resize;
+    }
+    .bar .handle.left { left: 0; }
+    .bar .handle.right { right: 0; }
+
+    .today-line {
+      position: absolute;
+      top: var(--head-h);
+      bottom: 0;
+      width: 2px;
+      background: #e11d48;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .today-line::after {
+      content: "Today";
+      position: absolute;
+      top: -22px;
+      left: 6px;
+      background: #e11d48;
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 18px;
+      height: 8px;
+      border-radius: 99px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .legend .hatch {
+      background: repeating-linear-gradient(135deg, #d9d1c6, #d9d1c6 4px, #eee7dd 4px, #eee7dd 8px);
+    }
+
+    aside.drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(380px, 92vw);
+      height: 100%;
+      background: #fffcf7;
+      border-left: 1px solid var(--line);
+      box-shadow: -20px 0 50px rgba(28, 25, 23, 0.12);
+      transform: translateX(110%);
+      transition: transform 0.22s ease;
+      z-index: 20;
+      padding: 22px;
+      overflow: auto;
+    }
+
+    aside.drawer.open { transform: translateX(0); }
+
+    aside h2 {
+      font-family: Fraunces, Georgia, serif;
+      margin: 0 0 16px;
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    label.field {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    input[type="text"], input[type="date"], input[type="color"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .drawer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #f8f4ee;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 30;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .downloads a {
+      display: block;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+    }
+
+    .downloads a:hover { transform: translateY(-1px); }
+
+    .downloads strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .downloads span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A3 landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      body { background: white; }
+      .toolbar, aside.drawer, .toast, .hero .stats { display: none !important; }
+      .app { max-width: none; padding: 0; }
+      .gantt-scroll { max-height: none; overflow: visible; }
+      .board { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="kicker">Product delivery roadmap</p>
+        <h1>August &amp; September 2026</h1>
+        <p class="lede">Committed work is plotted across August and September. October onward is shown as a placeholder so the horizon is visible, but those months are intentionally empty — to be decided.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-tasks">11</b><span>Initiatives</span></div>
+        <div class="stat"><b>2</b><span>Committed months</span></div>
+        <div class="stat"><b>Q4</b><span>To be decided</span></div>
+      </div>
+    </header>
+
+    <div class="downloads">
+      <a href="downloads/delivery-roadmap-2026.xlsx" download>
+        <strong>Excel (.xlsx)</strong>
+        <span>Editable Gantt in Sheets/Excel</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.csv" download>
+        <strong>CSV</strong>
+        <span>Open in Excel or Google Sheets</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.json" download>
+        <strong>JSON</strong>
+        <span>Structured task data</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.png" download>
+        <strong>PNG image</strong>
+        <span>Share in Slack or decks</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.pdf" download>
+        <strong>PDF</strong>
+        <span>Printable snapshot</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.zip" download>
+        <strong>All files (.zip)</strong>
+        <span>HTML + Excel + CSV + JSON + PNG + PDF</span>
+      </a>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn primary" id="add-task">+ Add task</button>
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn" id="redo">Redo</button>
+      <button class="btn" id="reset">Reset plan</button>
+      <span class="spacer"></span>
+      <span class="hint">Drag bars to move · pull edges to resize · click a row to edit</span>
+      <button class="btn" id="export-json">Export JSON</button>
+      <button class="btn" id="export-csv">Export CSV</button>
+      <button class="btn" id="import">Import</button>
+      <button class="btn" id="print">Print / PDF</button>
+    </div>
+
+    <div class="board">
+      <div class="gantt-scroll" id="scroll">
+        <div class="gantt" id="gantt"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#0f766e"></i>Identity &amp; payments</span>
+        <span><i style="background:#4f46e5"></i>Web &amp; platform</span>
+        <span><i style="background:#c2410c"></i>Content &amp; design</span>
+        <span><i style="background:#be123c"></i>Ads &amp; monetization</span>
+        <span><i style="background:#1d4ed8"></i>Production</span>
+        <span><i class="hatch"></i>Oct–Dec: to be decided</span>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer">
+    <h2>Edit task</h2>
+    <label class="field">Name</label>
+    <input type="text" id="f-name" />
+    <label class="field">Workstream</label>
+    <select id="f-group"></select>
+    <label class="field">Start</label>
+    <input type="date" id="f-start" min="2026-08-01" max="2026-12-31" />
+    <label class="field">End</label>
+    <input type="date" id="f-end" min="2026-08-01" max="2026-12-31" />
+    <label class="field">Color</label>
+    <input type="color" id="f-color" />
+    <label class="field">Owner</label>
+    <input type="text" id="f-owner" placeholder="Unassigned" />
+    <label class="field">Notes</label>
+    <textarea id="f-notes" placeholder="Scope, dependencies, risks…"></textarea>
+    <div class="drawer-actions">
+      <button class="btn primary" id="save-task">Save</button>
+      <button class="btn" id="close-drawer">Close</button>
+      <button class="btn danger" id="delete-task">Delete</button>
+    </div>
+  </aside>
+
+  <input type="file" id="file-input" accept=".json,.csv,text/csv,application/json" hidden />
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "delivery-roadmap-2026-v1";
+      var RANGE_START = new Date(2026, 7, 1);
+      var RANGE_END = new Date(2026, 11, 31);
+      var TBD_START = new Date(2026, 9, 1);
+      var DAY = 24 * 60 * 60 * 1000;
+      var TOTAL_DAYS = daysBetween(RANGE_START, RANGE_END) + 1;
+
+      var GROUPS = [
+        { id: "identity", name: "Identity & Payments", color: "#0f766e" },
+        { id: "platform", name: "Web & Platform", color: "#4f46e5" },
+        { id: "content", name: "Content & Design", color: "#c2410c" },
+        { id: "ads", name: "Ads & Monetization", color: "#be123c" },
+        { id: "production", name: "Production", color: "#1d4ed8" }
+      ];
+
+      var DEFAULT_TASKS = [
+        { id: "gbn-id", name: "GBN ID", group: "identity", start: "2026-08-01", end: "2026-08-31", color: "#0f766e", owner: "", notes: "August only." },
+        { id: "gbn-pay", name: "GBN Payments (Donations & Subscriptions)", group: "identity", start: "2026-08-01", end: "2026-09-30", color: "#0e7490", owner: "", notes: "Donations and subscriptions." },
+        { id: "web40", name: "Web 4.0", group: "platform", start: "2026-08-01", end: "2026-09-30", color: "#4f46e5", owner: "", notes: "" },
+        { id: "articles-be", name: "Articles / posts backend", group: "platform", start: "2026-08-01", end: "2026-09-30", color: "#6366f1", owner: "", notes: "" },
+        { id: "rm-be", name: "RM backend", group: "platform", start: "2026-09-01", end: "2026-09-30", color: "#4338ca", owner: "", notes: "" },
+        { id: "article-tldr", name: "Article Design TLDR", group: "content", start: "2026-09-01", end: "2026-09-30", color: "#c2410c", owner: "", notes: "" },
+        { id: "inshorts-rn", name: "inshorts Design RN", group: "content", start: "2026-09-01", end: "2026-09-30", color: "#ea580c", owner: "", notes: "" },
+        { id: "ad-ui", name: "Ad interface — App & Web", group: "ads", start: "2026-08-01", end: "2026-09-30", color: "#e11d48", owner: "", notes: "" },
+        { id: "video-ad", name: "Video Player ad lite", group: "ads", start: "2026-09-01", end: "2026-09-30", color: "#9f1239", owner: "", notes: "" },
+        { id: "floor", name: "Dynamic floor pricing", group: "ads", start: "2026-09-01", end: "2026-09-30", color: "#fb7185", owner: "", notes: "" },
+        { id: "mam", name: "MAM Production", group: "production", start: "2026-09-01", end: "2026-09-30", color: "#2563eb", owner: "", notes: "" }
+      ];
+
+      var tasks = loadTasks();
+      var selectedId = null;
+      var past = [];
+      var future = [];
+      var drag = null;
+
+      var gantt = document.getElementById("gantt");
+      var drawer = document.getElementById("drawer");
+      var groupSelect = document.getElementById("f-group");
+      GROUPS.forEach(function (g) {
+        var opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = g.name;
+        groupSelect.appendChild(opt);
+      });
+
+      function pad(n) { return n < 10 ? "0" + n : "" + n; }
+      function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+      function parseIso(s) {
+        var p = s.split("-");
+        return new Date(+p[0], +p[1] - 1, +p[2]);
+      }
+      function clampDate(d) {
+        if (d < RANGE_START) return new Date(RANGE_START.getTime());
+        if (d > RANGE_END) return new Date(RANGE_END.getTime());
+        return d;
+      }
+      function daysBetween(a, b) {
+        return Math.round((strip(b) - strip(a)) / DAY);
+      }
+      function strip(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+      function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+      function monthName(m) {
+        return ["January","February","March","April","May","June","July","August","September","October","November","December"][m];
+      }
+      function uid() { return "t-" + Math.random().toString(36).slice(2, 9); }
+
+      function loadTasks() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.length) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_TASKS.map(clone);
+      }
+
+      function persist() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        document.getElementById("stat-tasks").textContent = String(tasks.length);
+      }
+
+      function clone(t) {
+        return {
+          id: t.id, name: t.name, group: t.group, start: t.start, end: t.end,
+          color: t.color, owner: t.owner || "", notes: t.notes || ""
+        };
+      }
+
+      function snapshot() {
+        past.push(JSON.stringify(tasks));
+        if (past.length > 60) past.shift();
+        future = [];
+      }
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(function () { el.classList.remove("show"); }, 1800);
+      }
+
+      function monthsInRange() {
+        var list = [];
+        var cursor = new Date(RANGE_START.getFullYear(), RANGE_START.getMonth(), 1);
+        while (cursor <= RANGE_END) {
+          list.push({
+            year: cursor.getFullYear(),
+            month: cursor.getMonth(),
+            days: new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0).getDate(),
+            tbd: new Date(cursor.getFullYear(), cursor.getMonth(), 1) >= TBD_START
+          });
+          cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+        }
+        return list;
+      }
+
+      function xForDate(date) {
+        return daysBetween(RANGE_START, date) * 11;
+      }
+
+      function dateForX(x) {
+        var n = Math.round(x / 11);
+        return clampDate(addDays(RANGE_START, n));
+      }
+
+      function widthFor(start, end) {
+        return (daysBetween(start, end) + 1) * 11;
+      }
+
+      function formatRange(start, end) {
+        function fmt(d) {
+          return d.getDate() + " " + monthName(d.getMonth()).slice(0, 3);
+        }
+        return fmt(parseIso(start)) + " – " + fmt(parseIso(end));
+      }
+
+      function tasksByGroup() {
+        return GROUPS.map(function (g) {
+          return {
+            group: g,
+            tasks: tasks.filter(function (t) { return t.group === g.id; })
+          };
+        }).filter(function (row) { return row.tasks.length || true; });
+      }
+
+      function render() {
+        persist();
+        var months = monthsInRange();
+        var html = "";
+        html += '<div class="head">';
+        html += '<div class="corner">Initiative<small>H2 2026</small></div>';
+        html += '<div class="timeline-head">';
+        html += '<div class="months">';
+        months.forEach(function (m) {
+          var w = m.days * 11;
+          html += '<div class="month ' + (m.tbd ? "tbd" : "planned") + '" style="width:' + w + 'px">' +
+            monthName(m.month) + " " + m.year +
+            (m.tbd ? '<span class="tbd-pill">TBD</span>' : "") +
+            "</div>";
+        });
+        html += "</div><div class='weeks'>";
+        months.forEach(function (m) {
+          for (var d = 1; d <= m.days; d += 7) {
+            var span = Math.min(7, m.days - d + 1);
+            html += '<div class="week ' + (m.tbd ? "tbd" : "") + '" style="width:' + (span * 11) + 'px">' + d + "</div>";
+          }
+        });
+        html += "</div></div></div>";
+
+        var today = strip(new Date());
+        var showToday = today >= RANGE_START && today <= RANGE_END;
+        var labelW = 280;
+        if (showToday) {
+          html += '<div class="today-line" style="left:' + (labelW + xForDate(today)) + 'px"></div>';
+        }
+
+        tasksByGroup().forEach(function (block) {
+          if (!block.tasks.length) return;
+          html += '<div class="group-row"><div class="label">' + escapeHtml(block.group.name) + '</div>';
+          html += '<div class="track" style="height:34px;width:' + (TOTAL_DAYS * 11) + 'px"></div></div>';
+
+          block.tasks.forEach(function (t) {
+            var start = parseIso(t.start);
+            var end = parseIso(t.end);
+            var left = xForDate(start);
+            var width = widthFor(start, end);
+            var selected = t.id === selectedId ? " selected" : "";
+            html += '<div class="task-row" data-id="' + t.id + '">';
+            html += '<div class="label" data-open="' + t.id + '">';
+            html += '<span class="swatch" style="background:' + t.color + '"></span>';
+            html += '<div><span class="task-name">' + escapeHtml(t.name) + '</span>';
+            html += '<span class="task-meta">' + formatRange(t.start, t.end) + (t.owner ? " · " + escapeHtml(t.owner) : "") + "</span></div></div>";
+            html += '<div class="track" style="width:' + (TOTAL_DAYS * 11) + 'px">';
+            html += '<div class="bar' + selected + '" data-bar="' + t.id + '" title="' + escapeHtml(t.name + " · " + formatRange(t.start, t.end)) + '" style="left:' + left + "px;width:" + width + "px;background:" + t.color + '">';
+            html += '<span class="handle left" data-edge="start"></span>';
+            html += '<span>' + escapeHtml(shortLabel(t.name, width)) + "</span>";
+            html += '<span class="handle right" data-edge="end"></span>';
+            html += "</div></div></div>";
+          });
+        });
+
+        gantt.innerHTML = html;
+      }
+
+      function shortLabel(name, width) {
+        if (width < 70) return "";
+        if (width < 140 && name.length > 18) return name.slice(0, 16) + "…";
+        return name;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function findTask(id) {
+        for (var i = 0; i < tasks.length; i++) if (tasks[i].id === id) return tasks[i];
+        return null;
+      }
+
+      function openDrawer(id) {
+        var t = findTask(id);
+        if (!t) return;
+        selectedId = id;
+        document.getElementById("f-name").value = t.name;
+        document.getElementById("f-group").value = t.group;
+        document.getElementById("f-start").value = t.start;
+        document.getElementById("f-end").value = t.end;
+        document.getElementById("f-color").value = toHex(t.color);
+        document.getElementById("f-owner").value = t.owner || "";
+        document.getElementById("f-notes").value = t.notes || "";
+        drawer.classList.add("open");
+        render();
+      }
+
+      function toHex(color) {
+        if (color.charAt(0) === "#" && color.length === 7) return color;
+        return "#4f46e5";
+      }
+
+      function closeDrawer() {
+        selectedId = null;
+        drawer.classList.remove("open");
+        render();
+      }
+
+      document.getElementById("save-task").addEventListener("click", function () {
+        if (!selectedId) return;
+        var t = findTask(selectedId);
+        if (!t) return;
+        var start = document.getElementById("f-start").value;
+        var end = document.getElementById("f-end").value;
+        if (parseIso(end) < parseIso(start)) {
+          toast("End date must be after start");
+          return;
+        }
+        snapshot();
+        t.name = document.getElementById("f-name").value.trim() || t.name;
+        t.group = document.getElementById("f-group").value;
+        t.start = start;
+        t.end = end;
+        t.color = document.getElementById("f-color").value;
+        t.owner = document.getElementById("f-owner").value.trim();
+        t.notes = document.getElementById("f-notes").value;
+        render();
+        toast("Task updated");
+      });
+
+      document.getElementById("delete-task").addEventListener("click", function () {
+        if (!selectedId) return;
+        snapshot();
+        tasks = tasks.filter(function (t) { return t.id !== selectedId; });
+        closeDrawer();
+        toast("Task removed");
+      });
+
+      document.getElementById("close-drawer").addEventListener("click", closeDrawer);
+
+      document.getElementById("add-task").addEventListener("click", function () {
+        snapshot();
+        var t = {
+          id: uid(),
+          name: "New initiative",
+          group: "platform",
+          start: "2026-08-01",
+          end: "2026-08-31",
+          color: "#0f766e",
+          owner: "",
+          notes: ""
+        };
+        tasks.push(t);
+        render();
+        openDrawer(t.id);
+      });
+
+      document.getElementById("reset").addEventListener("click", function () {
+        snapshot();
+        tasks = DEFAULT_TASKS.map(clone);
+        closeDrawer();
+        toast("Restored original plan");
+      });
+
+      document.getElementById("undo").addEventListener("click", function () {
+        if (!past.length) return;
+        future.push(JSON.stringify(tasks));
+        tasks = JSON.parse(past.pop());
+        render();
+      });
+
+      document.getElementById("redo").addEventListener("click", function () {
+        if (!future.length) return;
+        past.push(JSON.stringify(tasks));
+        tasks = JSON.parse(future.pop());
+        render();
+      });
+
+      document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+      document.getElementById("export-json").addEventListener("click", function () {
+        download("delivery-roadmap-2026.json", JSON.stringify(tasks, null, 2), "application/json");
+      });
+
+      document.getElementById("export-csv").addEventListener("click", function () {
+        var header = "name,group,start,end,color,owner,notes";
+        var rows = tasks.map(function (t) {
+          return [t.name, t.group, t.start, t.end, t.color, t.owner, t.notes].map(csvCell).join(",");
+        });
+        download("delivery-roadmap-2026.csv", header + "\n" + rows.join("\n"), "text/csv");
+      });
+
+      function csvCell(v) {
+        var s = String(v == null ? "" : v);
+        if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function download(name, body, type) {
+        var blob = new Blob([body], { type: type });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        toast("Downloaded " + name);
+      }
+
+      document.getElementById("import").addEventListener("click", function () {
+        document.getElementById("file-input").click();
+      });
+
+      document.getElementById("file-input").addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var next;
+            if (/\.csv$/i.test(file.name)) next = parseCsv(String(reader.result));
+            else next = JSON.parse(String(reader.result));
+            if (!Array.isArray(next) || !next.length) throw new Error("empty");
+            snapshot();
+            tasks = next.map(function (t, i) {
+              return {
+                id: t.id || uid(),
+                name: t.name || "Untitled " + (i + 1),
+                group: t.group || "platform",
+                start: t.start,
+                end: t.end,
+                color: t.color || "#4f46e5",
+                owner: t.owner || "",
+                notes: t.notes || ""
+              };
+            });
+            render();
+            toast("Imported " + tasks.length + " tasks");
+          } catch (err) {
+            toast("Could not import file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      function parseCsv(text) {
+        var lines = text.replace(/\r/g, "").split("\n").filter(Boolean);
+        var headers = splitCsvLine(lines[0]);
+        return lines.slice(1).map(function (line) {
+          var cols = splitCsvLine(line);
+          var row = {};
+          headers.forEach(function (h, i) { row[h.trim()] = cols[i]; });
+          return row;
+        });
+      }
+
+      function splitCsvLine(line) {
+        var out = [];
+        var cur = "";
+        var q = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line.charAt(i);
+          if (q) {
+            if (ch === '"' && line.charAt(i + 1) === '"') { cur += '"'; i++; }
+            else if (ch === '"') q = false;
+            else cur += ch;
+          } else if (ch === '"') q = true;
+          else if (ch === ",") { out.push(cur); cur = ""; }
+          else cur += ch;
+        }
+        out.push(cur);
+        return out;
+      }
+
+      gantt.addEventListener("click", function (e) {
+        if (!e.target.closest) return;
+        var open = e.target.closest("[data-open]");
+        if (open) {
+          openDrawer(open.getAttribute("data-open"));
+          return;
+        }
+        var bar = e.target.closest("[data-bar]");
+        if (bar) openDrawer(bar.getAttribute("data-bar"));
+      });
+
+      gantt.addEventListener("pointerdown", function (e) {
+        if (!e.target.closest) return;
+        var handle = e.target.closest(".handle");
+        var bar = e.target.closest("[data-bar]");
+        if (!bar) return;
+        var task = findTask(bar.getAttribute("data-bar"));
+        if (!task) return;
+        e.preventDefault();
+        if (bar.setPointerCapture) bar.setPointerCapture(e.pointerId);
+        drag = {
+          id: task.id,
+          mode: handle ? handle.getAttribute("data-edge") : "move",
+          startX: e.clientX,
+          origStart: parseIso(task.start),
+          origEnd: parseIso(task.end),
+          origStartIso: task.start,
+          origEndIso: task.end
+        };
+        selectedId = task.id;
+        snapshot();
+      });
+
+      window.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        var t = findTask(drag.id);
+        if (!t) return;
+        var deltaDays = Math.round((e.clientX - drag.startX) / 11);
+        var start = drag.origStart;
+        var end = drag.origEnd;
+        if (drag.mode === "move") {
+          var dur = daysBetween(start, end);
+          start = clampDate(addDays(drag.origStart, deltaDays));
+          end = clampDate(addDays(start, dur));
+          if (daysBetween(start, end) < dur) start = clampDate(addDays(end, -dur));
+        } else if (drag.mode === "start") {
+          start = clampDate(addDays(drag.origStart, deltaDays));
+          if (start > end) start = end;
+        } else {
+          end = clampDate(addDays(drag.origEnd, deltaDays));
+          if (end < start) end = start;
+        }
+        t.start = iso(start);
+        t.end = iso(end);
+        var bar = gantt.querySelector('[data-bar="' + t.id + '"]');
+        if (bar) {
+          bar.style.left = xForDate(start) + "px";
+          bar.style.width = widthFor(start, end) + "px";
+        }
+      });
+
+      window.addEventListener("pointerup", function () {
+        if (!drag) return;
+        var t = findTask(drag.id);
+        var changed = t && (t.start !== drag.origStartIso || t.end !== drag.origEndIso);
+        if (!changed && past.length) past.pop();
+        drag = null;
+        render();
+        if (selectedId && changed) openDrawer(selectedId);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeDrawer();
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          document.getElementById(e.shiftKey ? "redo" : "undo").click();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

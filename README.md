@@ -1,3 +1,25 @@
+# Delivery timeline
+
+Open [`roadmap.html`](roadmap.html) in a browser for an editable August–September 2026 Gantt chart.
+
+## Downloadable files
+
+All files live in [`downloads/`](downloads/):
+
+| File | Use |
+| --- | --- |
+| [delivery-roadmap-2026.xlsx](downloads/delivery-roadmap-2026.xlsx) | Editable Excel Gantt (change Start/End; bars update) |
+| [delivery-roadmap-2026.csv](downloads/delivery-roadmap-2026.csv) | Spreadsheet import |
+| [delivery-roadmap-2026.json](downloads/delivery-roadmap-2026.json) | Data backup / import into the HTML chart |
+| [delivery-roadmap-2026.png](downloads/delivery-roadmap-2026.png) | Image for slides or chat |
+| [delivery-roadmap-2026.pdf](downloads/delivery-roadmap-2026.pdf) | Printable snapshot |
+| [delivery-roadmap-2026.zip](downloads/delivery-roadmap-2026.zip) | Everything in one archive |
+
+- Drag a bar to move it; pull either edge to change dates
+- Click a task to edit name, workstream, owner, color, and notes
+- October–December stay visible but empty (to be decided)
+- Changes in the HTML chart are saved in the browser (`localStorage`); **Reset plan** restores the original schedule
+
 # Ng4Playground
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 6.0.7.

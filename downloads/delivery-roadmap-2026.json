@@ -1,0 +1,153 @@
+{
+  "title": "Delivery Timeline \u2014 August & September 2026",
+  "committed_months": [
+    "2026-08",
+    "2026-09"
+  ],
+  "tbd_from": "2026-10-01",
+  "workstreams": [
+    {
+      "id": "identity",
+      "name": "Identity & Payments"
+    },
+    {
+      "id": "platform",
+      "name": "Web & Platform"
+    },
+    {
+      "id": "content",
+      "name": "Content & Design"
+    },
+    {
+      "id": "ads",
+      "name": "Ads & Monetization"
+    },
+    {
+      "id": "production",
+      "name": "Production"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "gbn-id",
+      "name": "GBN ID",
+      "group": "identity",
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "color": "#0F766E",
+      "owner": "",
+      "notes": "August only.",
+      "workstream": "Identity & Payments"
+    },
+    {
+      "id": "gbn-pay",
+      "name": "GBN Payments (Donations & Subscriptions)",
+      "group": "identity",
+      "start": "2026-08-01",
+      "end": "2026-09-30",
+      "color": "#0E7490",
+      "owner": "",
+      "notes": "Donations and subscriptions.",
+      "workstream": "Identity & Payments"
+    },
+    {
+      "id": "web40",
+      "name": "Web 4.0",
+      "group": "platform",
+      "start": "2026-08-01",
+      "end": "2026-09-30",
+      "color": "#4F46E5",
+      "owner": "",
+      "notes": "",
+      "workstream": "Web & Platform"
+    },
+    {
+      "id": "articles-be",
+      "name": "Articles / posts backend",
+      "group": "platform",
+      "start": "2026-08-01",
+      "end": "2026-09-30",
+      "color": "#6366F1",
+      "owner": "",
+      "notes": "",
+      "workstream": "Web & Platform"
+    },
+    {
+      "id": "rm-be",
+      "name": "RM backend",
+      "group": "platform",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "color": "#4338CA",
+      "owner": "",
+      "notes": "",
+      "workstream": "Web & Platform"
+    },
+    {
+      "id": "article-tldr",
+      "name": "Article Design TLDR",
+      "group": "content",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "color": "#C2410C",
+      "owner": "",
+      "notes": "",
+      "workstream": "Content & Design"
+    },
+    {
+      "id": "inshorts-rn",
+      "name": "inshorts Design RN",
+      "group": "content",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "color": "#EA580C",
+      "owner": "",
+      "notes": "",
+      "workstream": "Content & Design"
+    },
+    {
+      "id": "ad-ui",
+      "name": "Ad interface \u2014 App & Web",
+      "group": "ads",
+      "start": "2026-08-01",
+      "end": "2026-09-30",
+      "color": "#E11D48",
+      "owner": "",
+      "notes": "",
+      "workstream": "Ads & Monetization"
+    },
+    {
+      "id": "video-ad",
+      "name": "Video Player ad lite",
+      "group": "ads",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "color": "#9F1239",
+      "owner": "",
+      "notes": "",
+      "workstream": "Ads & Monetization"
+    },
+    {
+      "id": "floor",
+      "name": "Dynamic floor pricing",
+      "group": "ads",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "color": "#FB7185",
+      "owner": "",
+      "notes": "",
+      "workstream": "Ads & Monetization"
+    },
+    {
+      "id": "mam",
+      "name": "MAM Production",
+      "group": "production",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "color": "#2563EB",
+      "owner": "",
+      "notes": "",
+      "workstream": "Production"
+    }
+  ]
+}
