@@ -1,3 +1,13 @@
+# Delivery timeline
+
+Open [`roadmap.html`](roadmap.html) in a browser for an editable August–September 2026 Gantt chart.
+
+- Drag a bar to move it; pull either edge to change dates
+- Click a task to edit name, workstream, owner, color, and notes
+- October–December stay visible but empty (to be decided)
+- Export JSON or CSV, or print to PDF
+- Changes are saved in the browser (`localStorage`); **Reset plan** restores the original schedule
+
 # Ng4Playground
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 6.0.7.
