@@ -488,6 +488,45 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .downloads a {
+      display: block;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+    }
+
+    .downloads a:hover { transform: translateY(-1px); }
+
+    .downloads strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .downloads span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A3 landscape;
+      margin: 10mm;
+    }
+
     @media print {
       body { background: white; }
       .toolbar, aside.drawer, .toast, .hero .stats { display: none !important; }
@@ -511,6 +550,33 @@
         <div class="stat"><b>Q4</b><span>To be decided</span></div>
       </div>
     </header>
+
+    <div class="downloads">
+      <a href="downloads/delivery-roadmap-2026.xlsx" download>
+        <strong>Excel (.xlsx)</strong>
+        <span>Editable Gantt in Sheets/Excel</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.csv" download>
+        <strong>CSV</strong>
+        <span>Open in Excel or Google Sheets</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.json" download>
+        <strong>JSON</strong>
+        <span>Structured task data</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.png" download>
+        <strong>PNG image</strong>
+        <span>Share in Slack or decks</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.pdf" download>
+        <strong>PDF</strong>
+        <span>Printable snapshot</span>
+      </a>
+      <a href="downloads/delivery-roadmap-2026.zip" download>
+        <strong>All files (.zip)</strong>
+        <span>HTML + Excel + CSV + JSON + PNG + PDF</span>
+      </a>
+    </div>
 
     <div class="toolbar">
       <button class="btn primary" id="add-task">+ Add task</button>

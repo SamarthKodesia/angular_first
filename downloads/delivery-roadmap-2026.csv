@@ -1,0 +1,12 @@
+name,workstream,start,end,color,owner,notes
+GBN ID,Identity & Payments,2026-08-01,2026-08-31,#0F766E,,August only.
+GBN Payments (Donations & Subscriptions),Identity & Payments,2026-08-01,2026-09-30,#0E7490,,Donations and subscriptions.
+Web 4.0,Web & Platform,2026-08-01,2026-09-30,#4F46E5,,
+Articles / posts backend,Web & Platform,2026-08-01,2026-09-30,#6366F1,,
+RM backend,Web & Platform,2026-09-01,2026-09-30,#4338CA,,
+Article Design TLDR,Content & Design,2026-09-01,2026-09-30,#C2410C,,
+inshorts Design RN,Content & Design,2026-09-01,2026-09-30,#EA580C,,
+Ad interface — App & Web,Ads & Monetization,2026-08-01,2026-09-30,#E11D48,,
+Video Player ad lite,Ads & Monetization,2026-09-01,2026-09-30,#9F1239,,
+Dynamic floor pricing,Ads & Monetization,2026-09-01,2026-09-30,#FB7185,,
+MAM Production,Production,2026-09-01,2026-09-30,#2563EB,,
